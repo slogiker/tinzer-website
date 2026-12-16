@@ -5,7 +5,7 @@ Spletna podjetja Tinzer - KIDS 2026
 
 Spletna stran s sklopom virtualnih iger (Mines, Baloon, Cards, Free coins). Igra se z virtualnimi kovanci, ne z pravim denarjem.
 
-**Objavljena stran:** https://UPORABNIK.github.io/IME-REPOZITORIJA/
+**Objavljena stran:** https:/github.com/slogiker/tinzer-website/
 
 ## Strani
 
