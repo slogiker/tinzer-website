@@ -1,0 +1,101 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[slovene]{babel}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{setspace}
+\hypersetup{colorlinks=true,linkcolor=black,citecolor=blue,urlcolor=blue}
+\setstretch{1.15}
+
+\newcommand{\slika}[3]{%
+  \begin{figure}[H]
+    \centering
+    \IfFileExists{#1}{%
+      \includegraphics[width=0.9\textwidth,height=0.65\textheight,keepaspectratio]{#1}%
+    }{%
+      \fbox{\parbox{0.85\textwidth}{\centering\vspace{3cm}Manjka slika: \texttt{#1}\vspace{3cm}}}%
+    }
+    \caption{#2}
+    \label{#3}
+  \end{figure}
+}
+
+\begin{document}
+
+\begin{titlepage}
+\centering
+\vspace*{3cm}
+{\Large Dokumentacija spletne strani\par}
+\vspace{1cm}
+{\Huge\bfseries Tinzer\par}
+\vspace{0.5cm}
+{\large Spletna igralnica z virtualnim denarjem\par}
+\vspace{3cm}
+{\large Člani skupine:\par}
+\vspace{0.4cm}
+{\large Tin Žinko\\ Daniel Pliberšek\par}
+\vfill
+\end{titlepage}
+
+\section{Uvod}
+Tinzer je spletna stran z igrami, ki uporabljajo virtualne kovance namesto pravega denarja. Na podlagi žičnih modelov smo izdelali tri strani: začetno stran, prijavno stran in stran igre Mines. Trenutna različica je statična in prikazuje uporabniški vmesnik. Prijava, igre in shranjevanje podatkov še ne delujejo.
+
+\section{Tehnični del}
+
+\subsection{Struktura projekta}
+\begin{itemize}[nosep]
+  \item \texttt{website/index.html} -- začetna stran z izborom iger in lestvico najboljših.
+  \item \texttt{website/login.html} -- prijavna stran.
+  \item \texttt{website/mines.html} -- stran igre Mines.
+  \item \texttt{website/style.css} -- datoteka za oblikovanje strani.
+  \item \texttt{.github/workflows/pages.yml} -- samodejna objava spletne strani.
+  \item \texttt{.gitignore} -- izločanje pomožnih in sistemskih datotek.
+  \item \texttt{README.md} -- opis projekta in povezava do objave.
+  \item \texttt{dokumentacija.tex} -- dokumentacija spletne strani.
+  \item \texttt{slike/posnetki/} -- posnetki zaslona treh strani.
+  \item \texttt{main.tex}, \texttt{KIDS.pdf}, \texttt{Tinzer.md}, žični modeli in preostale slike -- gradivo iz prejšnjih nalog.
+\end{itemize}
+
+\subsection{Uporabljene tehnologije}
+Za izdelavo spletne strani smo uporabili HTML5 in CSS.
+
+Za vodenje različic smo uporabili Git, za objavo pa GitHub Pages.
+
+\subsection{Prenos in lokalni zagon}
+Repozitorij prenesemo z ukazoma:
+\begin{verbatim}
+git clone https://github.com/slogiker/tinzer-website.git
+cd tinzer-website
+\end{verbatim}
+Nato v brskalniku odpremo datoteko \texttt{website/index.html}. Ker je stran statična, dodatna namestitev ni potrebna.
+
+\subsection{GitHub Pages}
+Za objavo uporabljamo GitHub Actions. Datoteka \texttt{pages.yml} določa, da se ob spremembah v mapi \texttt{website/} ali v konfiguraciji na veji \texttt{main} spletne datoteke kopirajo v mapo \texttt{\_site/}, pripravijo za objavo in objavijo na GitHub Pages.
+
+Naslov spletne strani je \url{https://slogiker.github.io/tinzer-website/}.
+
+\section{Navodila za uporabo}
+
+\subsection{Začetna stran}
+Začetna stran (slika \ref{fig:index}) prikazuje izbor iger Mines, Baloon, Cards in Free coins ter lestvico najboljših igralcev. Uporabnik z gumbom Play now pri igri Mines odpre stran igre, s povezavo Logout pa prijavno stran. Ostale igre in profil še niso delujoči.
+
+\slika{slike/posnetki/index.png}{Začetna stran Tinzer.}{fig:index}
+
+\subsection{Prijavna stran}
+Na prijavni strani (slika \ref{fig:login}) sta polji za e-pošto in geslo ter gumb Login. Uporabnik lahko vnese podatke, vendar prijava in registracija še ne delujeta. S klikom na TINZER se vrne na začetno stran.
+
+\slika{slike/posnetki/login.png}{Prijavna stran.}{fig:login}
+
+\subsection{Igra Mines}
+Stran igre Mines (slika \ref{fig:mines}) vsebuje mrežo $5\times5$, prikaz množitelja, stanje virtualnih kovancev in gumb Cashout. Igralna logika še ni izvedena. Z gumbom Back to games ali povezavo TINZER se uporabnik vrne na začetno stran, s povezavo Logout pa odpre prijavno stran.
+
+\slika{slike/posnetki/mines.png}{Stran igre Mines.}{fig:mines}
+
+\section{Zaključek}
+Izdelala sma tri med seboj povezane spletne strani na podlagi žičnih modelov. Projekt predstavlja osnovo za nadaljnji razvoj aplikacije Tinzer.
+
+\end{document}
